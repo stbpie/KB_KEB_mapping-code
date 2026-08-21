@@ -1,0 +1,85 @@
+-- 아파트
+SELECT tt1.아파트코드, tt1.도시, tt1.구시군, tt1.구, tt1.읍면동, tt1.주소상세, tt1.번지, tt1.아파트명, tt2.BLDG_CD, tt2.BLDG_FLOOR_AREA
+FROM
+(
+    SELECT t1.아파트코드, t1.아파트명, t1.도시, t1.구시군, t1.구, t1.읍면동, t1.주소상세, t1.번지, 
+           t2.평형, t2.평형타입, t2.세대별전용면적, t2.주택형, t3.법정동코드
+    FROM moduintra.p_apt AS t1
+    JOIN moduintra.p_aptsub AS t2
+    ON t1.아파트코드 = t2.아파트코드
+    JOIN moduintra.주소정보_법정동코드 AS t3 
+    ON t1.도시 = t3.도시 
+    AND t1.구시군 = t3.구시군 
+    AND t1.구 = IFNULL(t3.구, '') 
+    AND t1.읍면동 = t3.읍면동 
+    AND t1.주소상세 = IFNULL(t3.상세리, '')
+) AS tt1
+JOIN 
+(
+    SELECT A.BLDG_GBN, A.bjdong_cd, A.BLDG_CD, A.CITY, A.SIGUNGU, A.BJDONG, A.HOUSE_NUMBER, A.BLDG_NAME, A.BLDG_FLOOR_AREA
+    FROM LAND_RENT.MOCT_BASICINFO_APT A
+    LEFT OUTER JOIN
+    (
+        SELECT APT_CODE, JUN_AREA
+        FROM moduintra.P_APTSUB A
+        JOIN MODUEUM.M_MOCT_MAST2 B
+        ON A.아파트코드 = B.AP_CODE 
+        AND A.평형 = B.AP_KIND 
+        AND A.평형타입 = IFNULL(B.AP_TYPE, '')
+        GROUP BY APT_CODE, JUN_AREA
+    ) B
+    ON A.BLDG_CD = B.APT_CODE AND A.BLDG_FLOOR_AREA = B.JUN_AREA
+    WHERE B.APT_CODE IS NULL
+) AS tt2
+ON tt1.법정동코드 = tt2.bjdong_cd
+AND tt1.번지 = tt2.house_number 
+AND CAST(tt1.세대별전용면적 AS DECIMAL(10, 3)) = CAST(tt2.BLDG_FLOOR_AREA AS DECIMAL(10, 3))
+WHERE tt1.아파트코드 NOT IN ('A02080501300000','A02082435820007')
+GROUP BY tt1.아파트코드, tt1.도시, tt1.구시군, tt1.구, tt1.읍면동, tt1.주소상세, tt1.번지, tt1.아파트명, tt2.BLDG_CD, tt2.BLDG_FLOOR_AREA
+ORDER BY TT1.아파트코드;
+
+
+
+-- 오피스텔
+SELECT tt1.오피스텔코드, tt1.도시, tt1.구시군, tt1.구, tt1.읍면동, tt1.주소상세, tt1.번지, tt1.오피스텔명, tt2.BLDG_CD, tt2.BLDG_FLOOR_AREA
+FROM
+(
+    SELECT t1.오피스텔코드, t1.오피스텔명, t1.도시, t1.구시군, t1.구, t1.읍면동, t1.주소상세, t1.번지, 
+           t2.평형, t2.평형타입, t2.전용면적, t2.주택형, t3.법정동코드
+    FROM moduintra.p_otel AS t1
+    JOIN moduintra.p_otelsub AS t2
+    ON t1.오피스텔코드 = t2.오피스텔코드
+    JOIN moduintra.주소정보_법정동코드 AS t3
+    ON t1.도시 = t3.도시 
+    AND t1.구시군 = t3.구시군 
+    AND t1.구 = IFNULL(t3.구, '') 
+    AND t1.읍면동 = t3.읍면동 
+    AND t1.주소상세 = IFNULL(t3.상세리, '')
+) AS tt1
+JOIN 
+(
+    SELECT bjdong_cd, BLDG_CD, CITY, SIGUNGU, BJDONG, HOUSE_NUMBER, BLDG_NAME, BLDG_FLOOR_AREA
+    FROM
+    (
+        SELECT A.BLDG_GBN, A.bjdong_cd, A.BLDG_CD, A.CITY, A.SIGUNGU, A.BJDONG, A.HOUSE_NUMBER, A.BLDG_NAME, A.BLDG_FLOOR_AREA
+        FROM LAND_RENT.MOCT_BASICINFO_OTEL A
+        LEFT OUTER JOIN
+        (
+            SELECT APT_CODE, JUN_AREA
+            FROM moduintra.P_OTELSUB A
+            JOIN MODUEUM.M_MOCT_MAST2 B
+            ON A.오피스텔코드 = B.AP_CODE 
+            AND A.평형 = B.AP_KIND 
+            AND A.평형타입 = IFNULL(B.AP_TYPE, '')
+            GROUP BY APT_CODE, JUN_AREA
+        ) B
+        ON A.BLDG_CD = B.APT_CODE AND A.BLDG_FLOOR_AREA = B.JUN_AREA
+        WHERE B.APT_CODE IS NULL
+    ) AS tt2
+) AS tt2
+ON tt1.법정동코드 = tt2.bjdong_cd
+AND tt1.번지 = tt2.HOUSE_NUMBER
+AND CAST(tt1.전용면적 AS DECIMAL(10, 3)) = CAST(tt2.BLDG_FLOOR_AREA AS DECIMAL(10, 3))
+WHERE tt1.오피스텔코드 NOT IN ('G02082411560002', 'G02744820600010')
+GROUP BY tt1.오피스텔코드, tt1.도시, tt1.구시군, tt1.구, tt1.읍면동, tt1.주소상세, tt1.번지, tt1.오피스텔명, tt2.BLDG_CD, tt2.BLDG_FLOOR_AREA
+ORDER BY TT1.오피스텔코드;

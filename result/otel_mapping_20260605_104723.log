@@ -1,0 +1,81 @@
+[2026-06-05 10:47:23] [INFO] 로그 파일 경로: C:\Users\USER\Desktop\jw\KB,REB매핑\result\otel_mapping_20260605_104723.log
+[2026-06-05 10:47:23] [INFO] ########## KB 단지/평형 매핑 작업 시작 ##########
+[2026-06-05 10:47:23] [INFO] ===== STEP 1: 자사(114) 오피스텔 정보 로딩 =====
+[2026-06-05 10:47:23] [INFO] [p_otel] 쿼리 실행 시작
+[2026-06-05 10:47:23] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-06-05 10:47:23] [INFO] DB 연결 종료: 218.237.65.225
+[2026-06-05 10:47:23] [ERROR] [p_otel] 쿼리 실행 실패: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+[2026-06-05 10:47:23] [CRITICAL] [FATAL] 작업 중단: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+[2026-06-05 10:47:23] [CRITICAL] Traceback (most recent call last):
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 1127, in main
+    p_otel_base, p_otel_merged = load_internal_apt()
+                                 ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 174, in load_internal_apt
+    p_otel = fetch_dataframe(DB_INTRA, "SELECT * FROM moduintra.p_otel;", "p_otel")
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 153, in fetch_dataframe
+    cursor.execute(query)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 826, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+
+[2026-06-05 10:47:23] [INFO] ########## 오피스텔 단지/평형 매핑 작업 비정상 종료 ##########
+[2026-06-05 11:19:13] [INFO] ########## KB 단지/평형 매핑 작업 시작 ##########
+[2026-06-05 11:19:13] [INFO] ===== STEP 1: 자사(114) 오피스텔 정보 로딩 =====
+[2026-06-05 11:19:13] [INFO] [p_otel] 쿼리 실행 시작
+[2026-06-05 11:19:13] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-06-05 11:19:13] [INFO] DB 연결 종료: 218.237.65.225
+[2026-06-05 11:19:13] [ERROR] [p_otel] 쿼리 실행 실패: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+[2026-06-05 11:19:13] [CRITICAL] [FATAL] 작업 중단: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+[2026-06-05 11:19:13] [CRITICAL] Traceback (most recent call last):
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 1127, in main
+    p_otel_base, p_otel_merged = load_internal_apt()
+                                 ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 174, in load_internal_apt
+    p_otel = fetch_dataframe(DB_INTRA, "SELECT * FROM moduintra.p_otel;", "p_otel")
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_44200\3720318362.py", line 153, in fetch_dataframe
+    cursor.execute(query)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\cursors.py", line 153, in execute
+    result = self._query(query)
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\cursors.py", line 322, in _query
+    conn.query(q)
+    ~~~~~~~~~~^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 575, in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 826, in _read_query_result
+    result.read()
+    ~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 1203, in read
+    first_packet = self.connection._read_packet()
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1142, "SELECT command denied to user 'wjd2165_dev'@'121.134.129.225' for table `moduintra`.`p_otel`")
+
+[2026-06-05 11:19:13] [INFO] ########## 오피스텔 단지/평형 매핑 작업 비정상 종료 ##########

@@ -1,0 +1,66 @@
+[2026-05-28 17:04:54] [INFO] 로그 파일 경로: C:\Users\USER\Desktop\jw\KB,REB매핑\result\otel_mapping_20260528_170454.log
+[2026-05-28 17:04:54] [INFO] ########## KB 단지/평형 매핑 작업 시작 ##########
+[2026-05-28 17:04:54] [INFO] ===== STEP 1: 자사(114) 오피스텔 정보 로딩 =====
+[2026-05-28 17:04:54] [INFO] [p_otel] 쿼리 실행 시작
+[2026-05-28 17:04:54] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-05-28 17:04:55] [INFO] DB 연결 종료: 218.237.65.225
+[2026-05-28 17:04:55] [INFO] [p_otel] 로딩 완료: 16,082 rows, 0.96s
+[2026-05-28 17:04:55] [INFO] [p_otelsub] 쿼리 실행 시작
+[2026-05-28 17:04:55] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-05-28 17:04:57] [INFO] DB 연결 종료: 218.237.65.225
+[2026-05-28 17:04:57] [INFO] [p_otelsub] 로딩 완료: 76,546 rows, 2.51s
+[2026-05-28 17:04:59] [INFO] 자사 단지 유니크 수: 16,082
+[2026-05-28 17:04:59] [INFO] ===== STEP 2: KB 오피스텔 정보 로딩 =====
+[2026-05-28 17:04:59] [INFO] [R114_KB_단지정보] 쿼리 실행 시작
+[2026-05-28 17:04:59] [INFO] DB 연결 성공: 218.237.65.224:3306/moduintra (시도 1)
+[2026-05-28 17:04:59] [INFO] DB 연결 종료: 218.237.65.224
+[2026-05-28 17:04:59] [INFO] [R114_KB_단지정보] 로딩 완료: 23,643 rows, 0.66s
+[2026-05-28 17:04:59] [INFO] [R114_KB_평형정보] 쿼리 실행 시작
+[2026-05-28 17:04:59] [INFO] DB 연결 성공: 218.237.65.224:3306/moduintra (시도 1)
+[2026-05-28 17:05:00] [INFO] DB 연결 종료: 218.237.65.224
+[2026-05-28 17:05:00] [INFO] [R114_KB_평형정보] 로딩 완료: 73,387 rows, 0.85s
+[2026-05-28 17:05:00] [INFO] 기타전용면적 중복 제거: 22건
+[2026-05-28 17:05:00] [INFO] 기타전용면적 확장: 73,387 → 95,807 (+22,420행) / 확장 후보 22,442건
+[2026-05-28 17:05:00] [INFO] KB 단지 유니크 수(필터 후): 1,947
+[2026-05-28 17:05:00] [INFO] ===== STEP 3: 기존 매핑 테이블 로딩 =====
+[2026-05-28 17:05:00] [INFO] [r114_kb_단지_매핑정보] 쿼리 실행 시작
+[2026-05-28 17:05:00] [INFO] DB 연결 성공: 218.237.65.224:3306/moduintra (시도 1)
+[2026-05-28 17:05:02] [INFO] DB 연결 종료: 218.237.65.224
+[2026-05-28 17:05:02] [INFO] [r114_kb_단지_매핑정보] 로딩 완료: 170,836 rows, 1.43s
+[2026-05-28 17:05:02] [INFO] 기존 매핑 건수: 123,403
+[2026-05-28 17:05:02] [INFO] ===== STEP 4-1: [조건1] 주소(지번) 기반 매칭 =====
+[2026-05-28 17:05:02] [INFO] [조건1] 주소 기반 매칭 성공: 1,920 / 1,947
+[2026-05-28 17:05:02] [INFO] ===== STEP 4-2: [조건2] 법정동+단지명+세대수 매칭 =====
+[2026-05-28 17:05:02] [INFO] [조건2] 매칭 성공: 5
+[2026-05-28 17:05:02] [INFO] ===== STEP 4-3: [조건3] 단지명 유사도 매칭 (threshold=80) =====
+[2026-05-28 17:05:02] [ERROR] [조건3] 유사도 매칭 중 오류: '경기도 화성시 동탄구 능동'
+[2026-05-28 17:05:02] [CRITICAL] [FATAL] 작업 중단: '경기도 화성시 동탄구 능동'
+[2026-05-28 17:05:02] [CRITICAL] Traceback (most recent call last):
+  File "c:\users\user\desktop\jw\kb,reb매핑\kb매핑_최종(오피스텔).py", line 1155, in main
+    kb_step3 = match_by_similarity(remain, p_otel_base)
+  File "c:\users\user\desktop\jw\kb,reb매핑\kb매핑_최종(오피스텔).py", line 487, in match_by_similarity
+    tmp[["오피스텔코드", "매칭단지명", "매칭점수", "후보수"]] = tmp.apply(
+                                                                ~~~~~~~~~^
+        match_one, axis=1
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pandas\core\frame.py", line 12419, in apply
+    return op.apply().__finalize__(self, method="apply")
+           ~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pandas\core\apply.py", line 1015, in apply
+    return self.apply_standard()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pandas\core\apply.py", line 1167, in apply_standard
+    results, res_index = self.apply_series_generator()
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pandas\core\apply.py", line 1183, in apply_series_generator
+    results[i] = self.func(v, *self.args, **self.kwargs)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\users\user\desktop\jw\kb,reb매핑\kb매핑_최종(오피스텔).py", line 468, in match_one
+    cand = grp.get_group(key)
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pandas\core\groupby\groupby.py", line 885, in get_group
+    raise KeyError(name)
+KeyError: '경기도 화성시 동탄구 능동'
+
+[2026-05-28 17:05:02] [INFO] ########## 오피스텔 단지/평형 매핑 작업 비정상 종료 ##########

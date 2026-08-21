@@ -1,0 +1,61 @@
+[2026-06-05 10:43:22] [INFO] 로그 파일 경로: C:\Users\USER\Desktop\jw\KB,REB매핑\result\apt_mapping_20260605_104322.log
+[2026-06-05 10:44:01] [INFO] ########## KB 단지/평형 매핑 작업 시작 ##########
+[2026-06-05 10:44:01] [INFO] ===== STEP 1: 자사(114) 아파트 정보 로딩 =====
+[2026-06-05 10:44:01] [INFO] [p_apt] 쿼리 실행 시작
+[2026-06-05 10:44:01] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-06-05 10:44:03] [INFO] DB 연결 종료: 218.237.65.225
+[2026-06-05 10:44:03] [INFO] [p_apt] 로딩 완료: 40,205 rows, 2.42s
+[2026-06-05 10:44:03] [INFO] [p_aptsub] 쿼리 실행 시작
+[2026-06-05 10:44:03] [INFO] DB 연결 성공: 218.237.65.225:3306/moduintra (시도 1)
+[2026-06-05 10:44:09] [INFO] DB 연결 종료: 218.237.65.225
+[2026-06-05 10:44:09] [INFO] [p_aptsub] 로딩 완료: 174,144 rows, 5.29s
+[2026-06-05 10:44:12] [INFO] 자사 단지 유니크 수: 40,205
+[2026-06-05 10:44:12] [INFO] ===== STEP 2: KB 아파트 정보 로딩 =====
+[2026-06-05 10:44:12] [INFO] [R114_KB_단지정보] 쿼리 실행 시작
+[2026-06-05 10:44:12] [WARNING] DB 연결 실패 (1/3) - host=218.237.65.224: (1044, "Access denied for user 'wjd2165_dev'@'121.134.129.225' to database 'moduintra'")
+[2026-06-05 10:44:17] [WARNING] DB 연결 실패 (2/3) - host=218.237.65.224: (1044, "Access denied for user 'wjd2165_dev'@'121.134.129.225' to database 'moduintra'")
+[2026-06-05 10:44:22] [WARNING] DB 연결 실패 (3/3) - host=218.237.65.224: (1044, "Access denied for user 'wjd2165_dev'@'121.134.129.225' to database 'moduintra'")
+[2026-06-05 10:44:22] [ERROR] DB 연결 최종 실패: (1044, "Access denied for user 'wjd2165_dev'@'121.134.129.225' to database 'moduintra'")
+[2026-06-05 10:44:22] [ERROR] [R114_KB_단지정보] 쿼리 실행 실패: DB 연결 실패: 218.237.65.224
+[2026-06-05 10:44:22] [CRITICAL] [FATAL] 작업 중단: DB 연결 실패: 218.237.65.224
+[2026-06-05 10:44:22] [CRITICAL] Traceback (most recent call last):
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_46324\1134840008.py", line 120, in db_connection
+    conn = pymysql.connect(**config)
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 365, in __init__
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 681, in connect
+    self._request_authentication()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 958, in _request_authentication
+    auth_packet = self._read_packet()
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\connections.py", line 782, in _read_packet
+    packet.raise_for_error()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\protocol.py", line 219, in raise_for_error
+    err.raise_mysql_exception(self._data)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\site-packages\pymysql\err.py", line 150, in raise_mysql_exception
+    raise errorclass(errno, errval)
+pymysql.err.OperationalError: (1044, "Access denied for user 'wjd2165_dev'@'121.134.129.225' to database 'moduintra'")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_46324\2921758466.py", line 7, in main
+    kb_base, kb_merged, kb_pyung = load_kb_apt()
+                                   ~~~~~~~~~~~^^
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_46324\1134840008.py", line 272, in load_kb_apt
+    kb_danji = fetch_dataframe(
+        DB_WWW, "SELECT * FROM moduwww.R114_KB_단지정보;", "R114_KB_단지정보"
+    )
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_46324\1134840008.py", line 151, in fetch_dataframe
+    with db_connection(config) as conn:
+         ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\USER\miniconda3\envs\pyspark\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "C:\Users\USER\AppData\Local\Temp\ipykernel_46324\1134840008.py", line 134, in db_connection
+    raise ConnectionError(f"DB 연결 실패: {config['host']}") from last_err
+ConnectionError: DB 연결 실패: 218.237.65.224
+
+[2026-06-05 10:44:22] [INFO] ########## KB 단지/평형 매핑 작업 비정상 종료 ##########
