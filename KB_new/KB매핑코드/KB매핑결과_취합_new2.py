@@ -75,7 +75,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="yingmei_dev",
-        password="llqjOJi8LAQPGtt",
+        password="**",
         database="moduintra"
     )
     print("MariaDB에 연결되었습니다.")

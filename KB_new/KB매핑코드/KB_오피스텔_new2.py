@@ -23,7 +23,7 @@ from rapidfuzz import fuzz, process
 # =============================================================================
 # 0. 환경 설정
 DB_USER     = "wjd2165_dev"
-DB_PASSWORD = "K5jqKGWFZAg2RvT"
+DB_PASSWORD = "**"
 
 DB_INTRA = dict(host="218.237.65.225", port=3306, user=DB_USER,
                 password=DB_PASSWORD, database="moduintra", connect_timeout=30)

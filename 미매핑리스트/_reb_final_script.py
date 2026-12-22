@@ -44,7 +44,7 @@ from rapidfuzz import process, fuzz
 # DB 접속 정보
 # -----------------------------------------------------------------------------
 DB_USER = "wjd2165_dev"
-DB_PASSWORD = "K5jqKGWFZAg2RvT"
+DB_PASSWORD = "**"
 
 # 자사(intra) DB - p_apt, p_aptsub
 DB_INTRA = {

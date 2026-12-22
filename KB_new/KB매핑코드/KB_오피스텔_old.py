@@ -36,7 +36,7 @@ from rapidfuzz import process, fuzz
 # DB 접속 정보
 # -----------------------------------------------------------------------------
 DB_USER = "yingmei_dev"
-DB_PASSWORD = "llqjOJi8LAQPGtt"
+DB_PASSWORD = "**"
 
 # 자사(intra) DB - p_otel, p_otelsub 테이블
 DB_INTRA = {

@@ -46,7 +46,7 @@ try:
         host="218.237.65.225",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduintra"
     )
 
@@ -83,7 +83,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
 
@@ -125,7 +125,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
 
@@ -530,7 +530,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
 

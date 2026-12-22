@@ -46,7 +46,7 @@ try:
         host="218.237.65.225",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduintra"
     )
     print("MariaDB에 연결되었습니다.")
@@ -84,7 +84,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
     print("MariaDB에 연결되었습니다.")
@@ -127,7 +127,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
     print("MariaDB에 연결되었습니다.")
@@ -556,7 +556,7 @@ try:
         host="218.237.65.224",
         port=3306,
         user="wjd2165_dev",
-        password="K5jqKGWFZAg2RvT",
+        password="**",
         database="moduwww"
     )
     print("MariaDB에 연결되었습니다.")

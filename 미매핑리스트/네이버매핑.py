@@ -11,7 +11,7 @@ import os
 config_225 = {
     "host": "218.237.65.225",
     "user": "wjd2165_dev",
-    "password": "K5jqKGWFZAg2RvT",
+    "password": "**",
     "port": 3306,
     "charset": "utf8mb4",
     "read_timeout": 600
@@ -20,7 +20,7 @@ config_225 = {
 config_224 = {
     "host": "218.237.65.224",
     "user": "wjd2165_dev",
-    "password": "K5jqKGWFZAg2RvT",
+    "password": "**",
     "port": 3306,
     "charset": "utf8mb4",
     "read_timeout": 600
