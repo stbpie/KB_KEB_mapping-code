@@ -43,26 +43,26 @@ from rapidfuzz import process, fuzz
 # -----------------------------------------------------------------------------
 # DB 접속 정보
 # -----------------------------------------------------------------------------
-DB_USER = "wjd2165_dev"
+DB_USER = "**"
 DB_PASSWORD = "**"
 
 # 자사(intra) DB - p_apt, p_aptsub
 DB_INTRA = {
-    "host": "218.237.65.225",
+    "host": "**",
     "port": 3306,
     "user": DB_USER,
     "password": DB_PASSWORD,
-    "database": "moduintra",
+    "database": "**",
     "connect_timeout": 30,
 }
 
 # WWW DB - 한국감정원_APT/ADDR/PYN, 주소정보_법정동코드, 한국감정원_R114_기본정보매핑
 DB_WWW = {
-    "host": "218.237.65.224",
+    "host": "**",
     "port": 3306,
     "user": DB_USER,
     "password": DB_PASSWORD,
-    "database": "moduintra",
+    "database": "**",
     "connect_timeout": 30,
 }
 

@@ -72,11 +72,11 @@ df_total.to_excel(LOG_DIR + '/' + f"KB매핑_최종결과_new2_{datetime.now().s
 '''
 try:
     conn = pymysql.connect(
-        host="218.237.65.224",
+        host="**",
         port=3306,
-        user="yingmei_dev",
+        user="**",
         password="**",
-        database="moduintra"
+        database="**"
     )
     print("MariaDB에 연결되었습니다.")
 

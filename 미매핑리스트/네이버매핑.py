@@ -9,8 +9,8 @@ import os
 # 1. DB 접속 정보 설정
 # ==========================================
 config_225 = {
-    "host": "218.237.65.225",
-    "user": "wjd2165_dev",
+    "host": "**",
+    "user": "**",
     "password": "**",
     "port": 3306,
     "charset": "utf8mb4",
@@ -18,8 +18,8 @@ config_225 = {
 }
 
 config_224 = {
-    "host": "218.237.65.224",
-    "user": "wjd2165_dev",
+    "host": "**",
+    "user": "**",
     "password": "**",
     "port": 3306,
     "charset": "utf8mb4",

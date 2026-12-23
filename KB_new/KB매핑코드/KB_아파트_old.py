@@ -35,27 +35,27 @@ from rapidfuzz import process, fuzz
 # -----------------------------------------------------------------------------
 # DB 접속 정보
 # -----------------------------------------------------------------------------
-DB_USER = "yingmei_dev"
+DB_USER = "**"
 DB_PASSWORD = "**"
 
 # 자사(intra) DB - p_apt, p_aptsub 테이블
 DB_INTRA = {
-    "host": "218.237.65.225",
+    "host": "**",
     "port": 3306,
     "user": DB_USER,
     "password": DB_PASSWORD,
-    "database": "moduintra",
+    "database": "**",
     #"charset": "utf8mb4",
     "connect_timeout": 30,
 }
 
 # KB(www) DB - R114_KB_단지정보, R114_KB_평형정보, r114_kb_단지_매핑정보 테이블
 DB_WWW = {
-    "host": "218.237.65.224",
+    "host": "**",
     "port": 3306,
     "user": DB_USER,
     "password": DB_PASSWORD,
-    "database": "moduintra",
+    "database": "**",
     #"charset": "utf8mb4",
     "connect_timeout": 30,
 }

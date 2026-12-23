@@ -22,13 +22,13 @@ from rapidfuzz import fuzz, process
 
 # =============================================================================
 # 0. 환경 설정
-DB_USER     = "wjd2165_dev"
+DB_USER     = "**"
 DB_PASSWORD = "**"
 
-DB_INTRA = dict(host="218.237.65.225", port=3306, user=DB_USER,
-                password=DB_PASSWORD, database="moduintra", connect_timeout=30)
-DB_WWW   = dict(host="218.237.65.224", port=3306, user=DB_USER,
-                password=DB_PASSWORD, database="moduwww", connect_timeout=30)
+DB_INTRA = dict(host="**", port=3306, user=DB_USER,
+                password=DB_PASSWORD, database="**", connect_timeout=30)
+DB_WWW   = dict(host="**", port=3306, user=DB_USER,
+                password=DB_PASSWORD, database="**", connect_timeout=30)
 
 OUTPUT_DIR = r"C:\Users\USER\Desktop\jw\KB,REB매핑\KB_new\result"  # 결과 CSV 저장 폴더
 RUN_TS     = datetime.now().strftime("%Y%m%d_%H%M%S")

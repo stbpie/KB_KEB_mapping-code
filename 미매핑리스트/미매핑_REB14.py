@@ -43,11 +43,11 @@ os.chdir(r'C:\Users\USER\Desktop\jw\KB,REB매핑\미매핑리스트')
 ### 1. 114테이블 apt, aptsub 가져온 후 merge
 try:
     conn = pymysql.connect(
-        host="218.237.65.225",
+        host="**",
         port=3306,
-        user="wjd2165_dev",
+        user="**",
         password="**",
-        database="moduintra"
+        database="**"
     )
 
     cursor = conn.cursor()
@@ -80,11 +80,11 @@ p_apt_merged = p_apt.merge(p_aptsub, on = '아파트코드', how = 'left') # 174
 ### 2. REB 단지정보, 평형정보 가져온 후 merge
 try:
     conn = pymysql.connect(
-        host="218.237.65.224",
+        host="**",
         port=3306,
-        user="wjd2165_dev",
+        user="**",
         password="**",
-        database="moduwww"
+        database="**"
     )
 
     cursor = conn.cursor()
@@ -122,11 +122,11 @@ finally:
 # =============================================================================
 try:
     conn = pymysql.connect(
-        host="218.237.65.224",
+        host="**",
         port=3306,
-        user="wjd2165_dev",
+        user="**",
         password="**",
-        database="moduwww"
+        database="**"
     )
 
     cursor = conn.cursor()
@@ -527,11 +527,11 @@ df_suc_add['아파트코드'].nunique()
 # 기존 수기매핑테이블 - 한국감정원_R114_기본정보매핑
 try:
     conn = pymysql.connect(
-        host="218.237.65.224",
+        host="**",
         port=3306,
-        user="wjd2165_dev",
+        user="**",
         password="**",
-        database="moduwww"
+        database="**"
     )
 
     cursor = conn.cursor()
